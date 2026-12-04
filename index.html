@@ -22,6 +22,8 @@
 
     <link rel="canonical" href="https://www.mandarindaily.app" />
     <meta name="theme-color" content="#c0392b" />
+    <!-- Apply the saved theme before first paint, on every route (useDarkMode only runs inside AppHeader). -->
+    <script>try { if (localStorage.getItem('darkMode') === 'true') document.documentElement.classList.add('dark') } catch (e) {}</script>
     <link rel="icon" type="image/svg+xml" href="/icon-192.svg" />
     <link rel="apple-touch-icon" href="/icon-192.svg" />
   </head>

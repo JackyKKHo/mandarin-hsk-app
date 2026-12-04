@@ -1,6 +1,7 @@
 import { lazy, Suspense } from 'react'
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom'
+import { BrowserRouter, Routes, Route, Navigate, Outlet } from 'react-router-dom'
 import { AuthProvider } from './context/AuthContext'
+import AppHeader from './components/AppHeader'
 import BrowserPage from './pages/BrowserPage'
 import DetailPage from './pages/DetailPage'
 import PracticePage from './pages/PracticePage'
@@ -54,6 +55,10 @@ import PWAInstallBanner from './components/PWAInstallBanner'
 import ErrorBoundary from './components/ErrorBoundary'
 import StreakRecoveryModal from './components/StreakRecoveryModal'
 
+function WithHeader() {
+  return <><AppHeader /><Outlet /></>
+}
+
 export default function App() {
   return (
     <ErrorBoundary>
@@ -68,49 +73,52 @@ export default function App() {
         <Route path="/" element={<Navigate to={shouldShowWelcome() ? '/welcome' : '/today'} replace />} />
         <Route path="/welcome" element={<WelcomePage />} />
         <Route path="/hsk/:level" element={<BrowserPage />} />
-        <Route path="/word/:id" element={<DetailPage />} />
-        <Route path="/practice/:level" element={<PracticePage />} />
         <Route path="/grammar/:level" element={<GrammarListPage />} />
-        <Route path="/grammar/point/:id" element={<GrammarDetailPage />} />
-        <Route path="/grammar/drill/:level" element={<GrammarDrillPage />} />
         <Route path="/favourites" element={<FavouritesPage />} />
         <Route path="/search" element={<SearchPage />} />
         <Route path="/today" element={<TodayPage />} />
         <Route path="/widget" element={<WidgetPage />} />
         <Route path="/stats" element={<StatsPage />} />
-        <Route path="/quiz/:level" element={<QuizPage />} />
-        <Route path="/write/:level" element={<WritingPage />} />
-        <Route path="/listen/:level" element={<ListeningPage />} />
-        <Route path="/fill/:level" element={<FillBlankPage />} />
-        <Route path="/pronunciation" element={<PronunciationPage />} />
-        <Route path="/review" element={<ReviewPage />} />
         <Route path="/keyboard" element={<PinyinKeyboardPage />} />
         <Route path="/course" element={<CoursePage />} />
         <Route path="/course/:lessonId" element={<LessonPage />} />
         <Route path="/dialogues" element={<DialoguesPage />} />
         <Route path="/dialogue/:id" element={<DialoguePage />} />
-        <Route path="/tone/:level" element={<TonePage />} />
-        <Route path="/scramble/:level" element={<ScramblePage />} />
-        <Route path="/picture/:level" element={<PicturePage />} />
-        <Route path="/daily" element={<DailyChallengePage />} />
         <Route path="/radicals" element={<RadicalsPage />} />
         <Route path="/measure-words" element={<MeasureWordsPage />} />
         <Route path="/guides" element={<GuidesPage />} />
-        <Route path="/assessment" element={<AssessmentPage />} />
         <Route path="/songs" element={<SongsPage />} />
         <Route path="/songs/:songId" element={<SongDetailPage />} />
         <Route path="/frequency" element={<FrequencyPage />} />
         <Route path="/cantonese" element={<CantonesePage />} />
-        <Route path="/flashcards" element={<FlashcardsPage />} />
-        <Route path="/reading" element={<ReadingPage />} />
         <Route path="/reader" element={<Suspense fallback={null}><ReaderPage /></Suspense>} />
         <Route path="/describe" element={<Suspense fallback={null}><DescribePage /></Suspense>} />
-        <Route path="/sentences/review" element={<SentenceReviewPage />} />
         <Route path="/verb-frameworks" element={<VerbFrameworksPage />} />
         <Route path="/record" element={<RecordPage />} />
         <Route path="/tones" element={<Suspense fallback={null}><ToneGymPage /></Suspense>} />
-        <Route path="/pro" element={<ProPage />} />
         <Route path="/privacy" element={<PrivacyPage />} />
+        {/* Pages that do not render their own AppHeader get it from this layout. */}
+        <Route element={<WithHeader />}>
+          <Route path="/word/:id" element={<DetailPage />} />
+          <Route path="/practice/:level" element={<PracticePage />} />
+          <Route path="/grammar/point/:id" element={<GrammarDetailPage />} />
+          <Route path="/grammar/drill/:level" element={<GrammarDrillPage />} />
+          <Route path="/quiz/:level" element={<QuizPage />} />
+          <Route path="/write/:level" element={<WritingPage />} />
+          <Route path="/listen/:level" element={<ListeningPage />} />
+          <Route path="/fill/:level" element={<FillBlankPage />} />
+          <Route path="/pronunciation" element={<PronunciationPage />} />
+          <Route path="/review" element={<ReviewPage />} />
+          <Route path="/tone/:level" element={<TonePage />} />
+          <Route path="/scramble/:level" element={<ScramblePage />} />
+          <Route path="/picture/:level" element={<PicturePage />} />
+          <Route path="/daily" element={<DailyChallengePage />} />
+          <Route path="/assessment" element={<AssessmentPage />} />
+          <Route path="/flashcards" element={<FlashcardsPage />} />
+          <Route path="/reading" element={<ReadingPage />} />
+          <Route path="/sentences/review" element={<SentenceReviewPage />} />
+          <Route path="/pro" element={<ProPage />} />
+        </Route>
       </Routes>
     </BrowserRouter>
     </AuthProvider>

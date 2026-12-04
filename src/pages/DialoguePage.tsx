@@ -97,7 +97,7 @@ export default function DialoguePage() {
       <div className="dialogue-header">
         <Link to="/dialogues" className="back-link">← Dialogues</Link>
         <div className="dialogue-header-inner">
-          <span className="dialogue-header-emoji">{dialogue.emoji}</span>
+          <span className="dialogue-header-emoji hanzi-tile" aria-hidden="true">{dialogue.glyph}</span>
           <div>
             <div className="dialogue-header-level">HSK {dialogue.hskLevel}</div>
             <h2 className="dialogue-header-title">
@@ -194,12 +194,12 @@ function DialogueNav({ current }: { current: string }) {
     <div className="dialogue-footer-nav">
       {prev ? (
         <Link to={`/dialogue/${prev.id}`} className="btn-secondary dialogue-nav-btn">
-          ← {prev.emoji} {prev.title}
+          ← {prev.title}
         </Link>
       ) : <span />}
       {next ? (
         <Link to={`/dialogue/${next.id}`} className="btn-primary dialogue-nav-btn">
-          {next.emoji} {next.title} →
+          {next.title} →
         </Link>
       ) : (
         <Link to="/dialogues" className="btn-primary dialogue-nav-btn">

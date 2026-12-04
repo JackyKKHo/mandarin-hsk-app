@@ -21,7 +21,7 @@ export default function DialoguesPage() {
             Tap any line to see pinyin and translation.
           </p>
         </div>
-        <div className="dialogues-hero-icon">🇨🇳</div>
+        <div className="dialogues-hero-icon hanzi-tile" aria-hidden="true">话</div>
       </div>
 
       {byLevel.map(({ level, items }) => (
@@ -30,7 +30,7 @@ export default function DialoguesPage() {
           <div className="dialogues-grid">
             {items.map(d => (
               <Link key={d.id} to={`/dialogue/${d.id}`} className="dialogue-card">
-                <span className="dialogue-card-emoji">{d.emoji}</span>
+                <span className="dialogue-card-emoji hanzi-tile" aria-hidden="true">{d.glyph}</span>
                 <div className="dialogue-card-body">
                   <div className="dialogue-card-title">{d.title}</div>
                   <div className="dialogue-card-zh">{d.titleZh}</div>
