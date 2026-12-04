@@ -41,6 +41,9 @@ function BottomNav() {
     return () => document.removeEventListener('mousedown', handleClick)
   }, [submenuOpen])
 
+  // The landing page has its own header; the app nav would compete with its CTAs.
+  if (pathname === '/welcome') return null
+
   return (
     <nav className="bottom-nav" aria-label="Primary navigation">
       {TABS.map(tab => {

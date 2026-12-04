@@ -1,6 +1,7 @@
 export interface Lesson {
   id: string
-  emoji: string
+  /** One character shown in the card's hanzi tile */
+  glyph: string
   title: string
   titleZh: string
   description: string
@@ -10,7 +11,7 @@ export interface Lesson {
 export const BEGINNER_LESSONS: Lesson[] = [
   {
     id: 'lesson-01',
-    emoji: '👋',
+    glyph: '字',
     title: 'First Words',
     titleZh: '入门词',
     description: 'The very first words you need — yes, no, good, and the core pronouns.',
@@ -18,7 +19,7 @@ export const BEGINNER_LESSONS: Lesson[] = [
   },
   {
     id: 'lesson-02',
-    emoji: '🙏',
+    glyph: '好',
     title: 'Greetings',
     titleZh: '问候语',
     description: 'Say hello, goodbye, thank you, and sorry — the basics of every conversation.',
@@ -26,7 +27,7 @@ export const BEGINNER_LESSONS: Lesson[] = [
   },
   {
     id: 'lesson-03',
-    emoji: '🔢',
+    glyph: '数',
     title: 'Numbers',
     titleZh: '数字',
     description: 'Count from zero to a hundred. Numbers unlock prices, dates, and time.',
@@ -34,7 +35,7 @@ export const BEGINNER_LESSONS: Lesson[] = [
   },
   {
     id: 'lesson-04',
-    emoji: '👨‍👩‍👧',
+    glyph: '家',
     title: 'Family',
     titleZh: '家人',
     description: 'Talk about the people closest to you.',
@@ -42,7 +43,7 @@ export const BEGINNER_LESSONS: Lesson[] = [
   },
   {
     id: 'lesson-05',
-    emoji: '⏰',
+    glyph: '时',
     title: 'Time & Days',
     titleZh: '时间',
     description: 'Say when things happen — today, tomorrow, morning, and afternoon.',
@@ -50,7 +51,7 @@ export const BEGINNER_LESSONS: Lesson[] = [
   },
   {
     id: 'lesson-06',
-    emoji: '🍜',
+    glyph: '吃',
     title: 'Food & Drink',
     titleZh: '饮食',
     description: 'Order food, talk about eating and drinking — essential daily vocabulary.',
@@ -58,7 +59,7 @@ export const BEGINNER_LESSONS: Lesson[] = [
   },
   {
     id: 'lesson-07',
-    emoji: '🏙️',
+    glyph: '地',
     title: 'Places',
     titleZh: '地点',
     description: 'Navigate the world around you — home, school, shops, and China itself.',
@@ -66,7 +67,7 @@ export const BEGINNER_LESSONS: Lesson[] = [
   },
   {
     id: 'lesson-08',
-    emoji: '❓',
+    glyph: '问',
     title: 'Questions',
     titleZh: '疑问词',
     description: 'Ask who, what, where, and how — the words that unlock real conversations.',
@@ -74,7 +75,7 @@ export const BEGINNER_LESSONS: Lesson[] = [
   },
   {
     id: 'lesson-09',
-    emoji: '🏃',
+    glyph: '做',
     title: 'Actions',
     titleZh: '动词',
     description: 'Go, come, look, speak — the action words that make sentences come alive.',
@@ -82,7 +83,7 @@ export const BEGINNER_LESSONS: Lesson[] = [
   },
   {
     id: 'lesson-10',
-    emoji: '💡',
+    glyph: '常',
     title: 'Useful Phrases',
     titleZh: '常用语',
     description: 'Put it all together with the key words for expressing wants, abilities, and feelings.',

@@ -52,7 +52,7 @@ export default function CoursePage() {
               className={`course-lesson-card${done ? ' clc-done' : ''}${isNext ? ' clc-next' : ''}`}
             >
               <div className="clc-num">{done ? '✓' : i + 1}</div>
-              <div className="clc-emoji">{lesson.emoji}</div>
+              <div className="clc-emoji hanzi-tile" aria-hidden="true">{lesson.glyph}</div>
               <div className="clc-body">
                 <div className="clc-title">{lesson.title} <span className="clc-zh">{lesson.titleZh}</span></div>
                 <div className="clc-desc">{lesson.description}</div>

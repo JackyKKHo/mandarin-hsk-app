@@ -104,12 +104,12 @@ const styles: Record<string, React.CSSProperties> = {
     display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 1000,
   },
   modal: {
-    background: 'var(--surface, #fff)', borderRadius: 'var(--radius)', padding: '2rem',
-    width: '100%', maxWidth: 400, position: 'relative', boxShadow: '0 8px 32px rgba(0,0,0,0.2)',
+    background: 'var(--surface, #fff)', borderRadius: 'var(--radius-lg)', padding: '2rem',
+    width: '100%', maxWidth: 400, position: 'relative', boxShadow: 'var(--shadow-pop)', border: '1px solid var(--border)',
   },
   close: {
     position: 'absolute', top: 12, right: 12, background: 'none',
-    border: 'none', fontSize: 18, cursor: 'pointer', opacity: 0.5,
+    border: 'none', fontSize: 18, cursor: 'pointer', opacity: 0.5, color: 'var(--text)',
   },
   title: { margin: '0 0 4px', fontSize: '1.4rem', color: 'var(--text, #1a1a2e)' },
   sub: { margin: '0 0 1.5rem', opacity: 0.6, fontSize: '0.9rem', color: 'var(--text, #1a1a2e)' },
@@ -121,10 +121,10 @@ const styles: Record<string, React.CSSProperties> = {
   },
   codeInput: { fontSize: '1.75rem', textAlign: 'center', letterSpacing: '0.25em', fontWeight: 700, padding: '0.75rem' },
   submit: {
-    padding: '0.7rem', borderRadius: 'var(--radius-sm)', fontSize: '1rem', fontWeight: 600,
-    background: '#e85d2f', color: '#fff', border: 'none', cursor: 'pointer', marginTop: 4,
+    padding: '0.7rem', borderRadius: 'var(--radius-sm)', fontSize: '1rem', fontWeight: 700,
+    background: 'var(--red)', color: '#fff', border: 'none', cursor: 'pointer', marginTop: 4,
   },
-  error: { color: '#c00', fontSize: '0.875rem', margin: 0 },
+  error: { color: 'var(--red)', fontSize: '0.875rem', margin: 0 },
   toggle: {
     background: 'none', border: 'none', color: 'var(--muted, #888)',
     cursor: 'pointer', fontSize: '0.85rem', textAlign: 'left', padding: 0,

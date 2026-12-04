@@ -211,20 +211,21 @@ export default function VerbFrameworksPage() {
   return (
     <div className="browser-page">
       <AppHeader />
+      <div className="cm-page">
 
-      <div className="cant-hero">
-        <h2>5 Verb Frameworks</h2>
-        <p className="cant-hero-sub">
+      <div className="cm-hero">
+        <h2 className="cm-title">5 Verb Frameworks</h2>
+        <p className="cm-subtitle">
           These 5 patterns account for 83% of all multi-character Chinese verbs. Learn the system, not just the words.
         </p>
       </div>
 
       {/* Framework tabs */}
-      <div className="cant-rule-tabs" style={{ flexWrap: 'wrap' }}>
+      <div className="cm-rule-tabs" style={{ flexWrap: 'wrap' }}>
         {FRAMEWORKS.map(f => (
           <button
             key={f.id}
-            className={`cant-rule-tab${active === f.id ? ' active' : ''}`}
+            className={`cm-rule-tab${active === f.id ? ' active' : ''}`}
             onClick={() => setActive(f.id)}
           >
             <span style={{ fontWeight: 700 }}>{f.emoji}</span> {f.title}
@@ -233,15 +234,15 @@ export default function VerbFrameworksPage() {
       </div>
 
       {/* Active framework */}
-      <div className="cant-rule-detail" key={fw.id}>
-        <div className="cant-rule-header">
+      <div className="cm-rule-card" key={fw.id}>
+        <div className="cm-rule-header">
           <div>
-            <h3 className="cant-rule-title">Framework {fw.num}: {fw.title}</h3>
-            <p className="cant-rule-subtitle">{fw.subtitle}</p>
+            <h3 className="cm-rule-title">Framework {fw.num}: {fw.title}</h3>
+            <p className="cm-note">{fw.subtitle}</p>
           </div>
         </div>
 
-        <div className="cant-rule-explanation">{fw.concept}</div>
+        <div className="cm-rule-exp">{fw.concept}</div>
 
         <div className="vf-rule-box">
           <span className="vf-rule-label">Pattern</span>
@@ -292,6 +293,7 @@ export default function VerbFrameworksPage() {
             </div>
           ))}
         </div>
+      </div>
       </div>
     </div>
   )

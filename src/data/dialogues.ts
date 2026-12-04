@@ -7,7 +7,8 @@ export interface DialogueLine {
 
 export interface Dialogue {
   id: string
-  emoji: string
+  /** One character shown in the card's hanzi tile */
+  glyph: string
   title: string
   titleZh: string
   situation: string
@@ -18,7 +19,7 @@ export interface Dialogue {
 export const DIALOGUES: Dialogue[] = [
   {
     id: 'coffee-shop',
-    emoji: '☕',
+    glyph: '咖',
     title: 'Coffee Shop',
     titleZh: '咖啡店',
     situation: 'Ordering at a Beijing coffee shop',
@@ -34,7 +35,7 @@ export const DIALOGUES: Dialogue[] = [
   },
   {
     id: 'taxi',
-    emoji: '🚕',
+    glyph: '车',
     title: 'Taking a Taxi',
     titleZh: '打车',
     situation: 'Hailing a DiDi in Shanghai',
@@ -50,7 +51,7 @@ export const DIALOGUES: Dialogue[] = [
   },
   {
     id: 'directions',
-    emoji: '🗺️',
+    glyph: '路',
     title: 'Asking Directions',
     titleZh: '问路',
     situation: 'Lost near a subway station',
@@ -66,7 +67,7 @@ export const DIALOGUES: Dialogue[] = [
   },
   {
     id: 'convenience-store',
-    emoji: '🏪',
+    glyph: '店',
     title: 'Convenience Store',
     titleZh: '便利店',
     situation: 'Buying water at a 全家 (FamilyMart)',
@@ -81,7 +82,7 @@ export const DIALOGUES: Dialogue[] = [
   },
   {
     id: 'wechat',
-    emoji: '💬',
+    glyph: '聊',
     title: 'WeChat Plans',
     titleZh: '微信聊天',
     situation: 'Making dinner plans over WeChat',
@@ -97,7 +98,7 @@ export const DIALOGUES: Dialogue[] = [
   },
   {
     id: 'restaurant',
-    emoji: '🍜',
+    glyph: '饭',
     title: 'At a Restaurant',
     titleZh: '餐厅点菜',
     situation: 'Ordering at a local Chinese restaurant',
@@ -113,7 +114,7 @@ export const DIALOGUES: Dialogue[] = [
   },
   {
     id: 'shopping',
-    emoji: '🛍️',
+    glyph: '买',
     title: 'Bargaining',
     titleZh: '讨价还价',
     situation: 'Haggling at a market stall',
@@ -128,7 +129,7 @@ export const DIALOGUES: Dialogue[] = [
   },
   {
     id: 'pharmacy',
-    emoji: '💊',
+    glyph: '药',
     title: 'At the Pharmacy',
     titleZh: '药店',
     situation: 'Describing symptoms at a Chinese pharmacy',
@@ -144,7 +145,7 @@ export const DIALOGUES: Dialogue[] = [
   },
   {
     id: 'hotel',
-    emoji: '🏨',
+    glyph: '住',
     title: 'Hotel Check-in',
     titleZh: '酒店入住',
     situation: 'Checking into a hotel in China',
@@ -160,7 +161,7 @@ export const DIALOGUES: Dialogue[] = [
   },
   {
     id: 'job-interview',
-    emoji: '💼',
+    glyph: '职',
     title: 'Job Interview',
     titleZh: '面试',
     situation: 'A job interview at a Chinese company',
@@ -177,7 +178,7 @@ export const DIALOGUES: Dialogue[] = [
   // ── HSK 1 ──────────────────────────────────────────────────────────────
   {
     id: 'airport',
-    emoji: '✈️',
+    glyph: '飞',
     title: 'At the Airport',
     titleZh: '在机场',
     situation: 'Checking in for a flight',
@@ -194,7 +195,7 @@ export const DIALOGUES: Dialogue[] = [
   },
   {
     id: 'meeting-someone',
-    emoji: '🤝',
+    glyph: '见',
     title: 'Meeting Someone New',
     titleZh: '认识新朋友',
     situation: 'Introductions at a language exchange',
@@ -212,7 +213,7 @@ export const DIALOGUES: Dialogue[] = [
   // ── HSK 2 ──────────────────────────────────────────────────────────────
   {
     id: 'doctor',
-    emoji: '🏥',
+    glyph: '医',
     title: 'At the Doctor',
     titleZh: '看医生',
     situation: 'Visiting a clinic with a cold',
@@ -229,7 +230,7 @@ export const DIALOGUES: Dialogue[] = [
   },
   {
     id: 'food-delivery',
-    emoji: '📱',
+    glyph: '送',
     title: 'Ordering Food Delivery',
     titleZh: '点外卖',
     situation: 'Calling a restaurant for delivery',
@@ -246,7 +247,7 @@ export const DIALOGUES: Dialogue[] = [
   },
   {
     id: 'making-plans',
-    emoji: '📅',
+    glyph: '约',
     title: 'Making Plans',
     titleZh: '约朋友',
     situation: 'Texting a friend to hang out',
@@ -263,7 +264,7 @@ export const DIALOGUES: Dialogue[] = [
   // ── HSK 3 ──────────────────────────────────────────────────────────────
   {
     id: 'train-ticket',
-    emoji: '🚄',
+    glyph: '票',
     title: 'Buying Train Tickets',
     titleZh: '买火车票',
     situation: 'At a high-speed rail ticket window',
@@ -280,7 +281,7 @@ export const DIALOGUES: Dialogue[] = [
   },
   {
     id: 'haircut',
-    emoji: '💇',
+    glyph: '剪',
     title: 'At the Barber',
     titleZh: '理发',
     situation: 'Getting a haircut at a salon',
@@ -298,7 +299,7 @@ export const DIALOGUES: Dialogue[] = [
   // ── HSK 4 ──────────────────────────────────────────────────────────────
   {
     id: 'bargaining',
-    emoji: '🛍️',
+    glyph: '价',
     title: 'Bargaining at the Market',
     titleZh: '讨价还价',
     situation: 'Haggling at a night market stall',
@@ -316,7 +317,7 @@ export const DIALOGUES: Dialogue[] = [
   },
   {
     id: 'movie-chat',
-    emoji: '🎬',
+    glyph: '影',
     title: 'Talking About a Movie',
     titleZh: '聊电影',
     situation: 'Friends discussing a film they both watched',
@@ -334,7 +335,7 @@ export const DIALOGUES: Dialogue[] = [
   // ── HSK 5 ──────────────────────────────────────────────────────────────
   {
     id: 'business-meeting',
-    emoji: '💼',
+    glyph: '会',
     title: 'Business Meeting',
     titleZh: '商务会议',
     situation: 'Discussing a project proposal with a client',
@@ -351,7 +352,7 @@ export const DIALOGUES: Dialogue[] = [
   },
   {
     id: 'apartment-rent',
-    emoji: '🏠',
+    glyph: '租',
     title: 'Renting an Apartment',
     titleZh: '租房',
     situation: 'Viewing an apartment and negotiating with a landlord',

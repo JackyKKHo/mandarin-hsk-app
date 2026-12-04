@@ -51,7 +51,7 @@ export default function LessonPage() {
       <div className="lesson-hero">
         <Link to="/course" className="back-link">← Beginner Course</Link>
         <div className="lesson-hero-inner">
-          <span className="lesson-hero-emoji">{lesson.emoji}</span>
+          <span className="lesson-hero-emoji hanzi-tile" aria-hidden="true">{lesson.glyph}</span>
           <div>
             <div className="lesson-hero-num">Lesson {lessonIndex + 1} of {BEGINNER_LESSONS.length}</div>
             <h2 className="lesson-hero-title">{lesson.title} <span className="lesson-hero-zh">{lesson.titleZh}</span></h2>
