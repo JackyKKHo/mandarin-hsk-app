@@ -1,0 +1,31 @@
+Copyright (c) 2025–2026 Mandarin Daily (https://www.mandarindaily.app). All rights reserved.
+
+This repository, including its source code, design, artwork, and original written content
+(explanations, example sentences, grammar notes, exercises, course lessons, dialogues and
+other learning material), is proprietary.
+
+The code is published so it can be read. It is NOT open source. No licence is granted to copy,
+modify, distribute, sublicense, publish, host, sell, or create derivative works from any part of
+it, in whole or in part, or to use it to train machine learning models, without prior written
+permission from the copyright holder.
+
+Viewing the code on GitHub, or forking it within GitHub as allowed by the GitHub Terms of
+Service, does not grant any further rights.
+
+To ask for permission, use the Feedback button at https://www.mandarindaily.app.
+
+THIRD PARTY MATERIAL
+
+Some material in this repository belongs to others and stays under its own licence. Nothing
+above restricts what those licences allow.
+
+* HSK word list: the list of words and their levels follows the official HSK syllabus
+  (《HSK考试大纲》) published by the Center for Language Education and Cooperation and
+  Chinese Testing International.
+* English glosses: some English definitions (including the files data/source_hsk*.tsv) are
+  adapted from CC-CEDICT (https://cc-cedict.org), licensed under Creative Commons
+  Attribution-ShareAlike 4.0 (https://creativecommons.org/licenses/by-sa/4.0/). Those
+  definitions remain available under that licence.
+* Photos listed in data/images.json come from Wikimedia Commons. Each one keeps the licence and
+  author credited in that file and shown under the photo in the app.
+* Software libraries listed in package.json are used under their own licences.

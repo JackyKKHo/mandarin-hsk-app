@@ -81,8 +81,10 @@ function page({ title, description, path, body = '', ld = [], noindex = false })
     ...ld.map(jsonLd),
   ].filter(Boolean).join('\n    ')
   html = html.replace('</head>', `\n    ${head}\n  </head>`)
-  return html.replace('<div id="root"></div>', `<div id="root">${body}</div>`)
+  return html.replace('<div id="root"></div>', `<div id="root">${body}${FOOTER}</div>`)
 }
+
+const FOOTER = `<footer class="legal-footer"><span>© ${new Date().getFullYear()} Mandarin Daily. All rights reserved.</span><a href="/terms">Terms of use</a><a href="/privacy">Privacy policy</a></footer>`
 
 const written = []
 function write(path, html, sitemap = true) {
@@ -223,7 +225,7 @@ const SEO_CALL = /useSEO\(\{\s*title:\s*'((?:[^'\\]|\\.)*)',\s*(?:description:\s
 const unq = s => s?.replace(/\\(.)/g, '$1')
 const STATIC = [
   'Pronunciation', 'Guides', 'Radicals', 'MeasureWords', 'Search', 'Reader', 'Describe', 'ToneGym', 'Songs',
-  'VerbFrameworks', 'Cantonese', 'Frequency', 'Record', 'Pro', 'Privacy', 'Widget',
+  'VerbFrameworks', 'Cantonese', 'Frequency', 'Record', 'Pro', 'Privacy', 'Terms', 'Widget',
 ]
 for (const name of STATIC) {
   const src = readFileSync(join(ROOT, 'src', 'pages', `${name}Page.tsx`), 'utf-8')

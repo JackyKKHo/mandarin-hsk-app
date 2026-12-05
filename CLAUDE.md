@@ -77,6 +77,11 @@
 - Titles and descriptions for words, levels and grammar live in `src/lib/seoText.js`, shared by the prerender and `useSEO`, so crawlers and the app agree. Guide pages reuse the literal strings in each page's `useSEO({ title, description, path })` call.
 - `useSEO({ noindex: true })` for personal pages (today, stats, review, favourites).
 
+### Legal
+- `LICENSE` is proprietary (all rights reserved, code readable but not open source), with third party notices: HSK syllabus, CC-CEDICT glosses (CC BY-SA 4.0), Wikimedia photos. Keep the notices if new data sources are added.
+- `/terms` (`TermsPage`) and `/privacy` (`PrivacyPage`); `LegalFooter` links them from the landing page, guides and every prerendered page. Update the privacy policy when a feature sends data to a new service.
+- `public/robots.txt` allows search engines and blocks AI training crawlers.
+
 ### Auth
 - Supabase magic OTP (email → 8-digit code → instant sign-in)
 - Custom SMTP via Resend → sends from `noreply@mandarindaily.app`

@@ -15,6 +15,7 @@ import StatsPage from './pages/StatsPage'
 import TodayPage from './pages/TodayPage'
 import WidgetPage from './pages/WidgetPage'
 import PrivacyPage from './pages/PrivacyPage'
+import TermsPage from './pages/TermsPage'
 // Lazy: carries its own syllable data and pitch detector, which no other page needs
 const ToneGymPage = lazy(() => import('./pages/ToneGymPage'))
 const ReaderPage = lazy(() => import('./pages/ReaderPage'))
@@ -98,6 +99,7 @@ export default function App() {
         <Route path="/record" element={<RecordPage />} />
         <Route path="/tones" element={<Suspense fallback={null}><ToneGymPage /></Suspense>} />
         <Route path="/privacy" element={<PrivacyPage />} />
+        <Route path="/terms" element={<TermsPage />} />
         {/* Pages that do not render their own AppHeader get it from this layout. */}
         <Route element={<WithHeader />}>
           <Route path="/word/:id" element={<DetailPage />} />
