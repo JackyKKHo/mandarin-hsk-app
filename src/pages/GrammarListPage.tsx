@@ -5,6 +5,7 @@ import type { GrammarPoint } from '../types'
 import AppHeader from '../components/AppHeader'
 import TonedPinyin from '../components/TonedPinyin'
 import { useSEO } from '../hooks/useSEO'
+import { grammarLevelSEO } from '../lib/seoText'
 import { LEVELS, levelLabel, toLevel } from '../data/levels'
 
 const grammar = grammarData as GrammarPoint[]
@@ -13,11 +14,7 @@ export default function GrammarListPage() {
   const { level } = useParams<{ level: string }>()
   const navigate = useNavigate()
   const currentLevel = toLevel(level)
-  useSEO({
-    title: `HSK ${levelLabel(currentLevel)} Grammar Patterns`,
-    description: `Learn HSK Level ${levelLabel(currentLevel)} Mandarin grammar patterns with explanations and example sentences.`,
-    path: `/grammar/${currentLevel}`,
-  })
+  useSEO(grammarLevelSEO(currentLevel, grammar.filter(g => g.hskLevel === currentLevel).length))
   const [search, setSearch] = useState('')
 
   const levelCounts = useMemo(

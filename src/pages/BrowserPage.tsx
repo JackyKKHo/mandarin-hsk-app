@@ -8,6 +8,7 @@ import { useFavourites } from '../hooks/useFavourites'
 import { useVocab } from '../hooks/useVocab'
 import { LEVEL_COUNTS } from '../data/vocabLoader'
 import { useSEO } from '../hooks/useSEO'
+import { levelSEO } from '../lib/seoText'
 import WordOfTheDay from '../components/WordOfTheDay'
 import { normalizePOS } from '../types'
 import Icon from '../components/Icon'
@@ -47,11 +48,7 @@ export default function BrowserPage() {
     const next = selectedTopics.includes(id) ? selectedTopics.filter(t => t !== id) : [...selectedTopics, id]
     setTopicParams(next, allLevels)
   }
-  useSEO({
-    title: `HSK ${levelLabel(currentLevel)} Vocabulary — ${LEVEL_COUNTS[currentLevel] ?? ''} Words`,
-    description: `Browse and study all HSK Level ${currentLevel} Mandarin Chinese vocabulary. ${LEVEL_COUNTS[currentLevel] ?? ''} words with pinyin, examples, audio and spaced repetition flashcards.`,
-    path: `/hsk/${currentLevel}`,
-  })
+  useSEO(levelSEO(currentLevel, LEVEL_COUNTS[currentLevel] ?? 0))
   const [search, setSearch] = useState('')
   const [sort, setSort] = useState<'default' | 'unlearned' | 'az'>('default')
   const [practiceOpen, setPracticeOpen] = useState(false)

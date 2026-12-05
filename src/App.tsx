@@ -70,7 +70,8 @@ export default function App() {
       <BottomNav />
       <FeedbackWidget />
       <Routes>
-        <Route path="/" element={<Navigate to={shouldShowWelcome() ? '/welcome' : '/today'} replace />} />
+        {/* New visitors (and search engines) get the landing page at / itself, not a redirect */}
+        <Route path="/" element={shouldShowWelcome() ? <WelcomePage /> : <Navigate to="/today" replace />} />
         <Route path="/welcome" element={<WelcomePage />} />
         <Route path="/hsk/:level" element={<BrowserPage />} />
         <Route path="/grammar/:level" element={<GrammarListPage />} />

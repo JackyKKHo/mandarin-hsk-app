@@ -2,7 +2,7 @@
   "rewrites": [
     {
       "source": "/((?!api/|@|__|assets/|src/|node_modules/|data/|public/)[^.]+)",
-      "destination": "/index.html"
+      "destination": "/app.html"
     }
   ],
   "crons": [

@@ -30,7 +30,7 @@ function pickNewWords(vocab: VocabItem[], level: number, isSeen: (id: string) =>
 type StepState = 'done' | 'current' | 'upcoming'
 
 export default function TodayPage() {
-  useSEO({ title: 'Today', description: 'Your daily Mandarin session: review, learn new words, and practise speaking.', path: '/today' })
+  useSEO({ title: 'Today', description: 'Your daily Mandarin session: review, learn new words, and practise speaking.', path: '/today', noindex: true })
   const { words: vocab, loading } = useVocab()
   const { getCard, isDue } = useSRS()
   const { streak } = useStreak()
