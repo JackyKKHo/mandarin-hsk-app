@@ -6,6 +6,9 @@ import { loadLevel, LEVEL_COUNTS } from '../data/vocabLoader'
 import type { VocabItem } from '../types'
 import { usePWAInstall } from '../hooks/usePWAInstall'
 import { saveLevel } from '../lib/todayPlan'
+import { useSEO } from '../hooks/useSEO'
+import LegalFooter from '../components/LegalFooter'
+import { DEFAULT_DESC, DEFAULT_TITLE } from '../lib/seoText'
 
 // New words per level in the official 2026 syllabus
 const LEVELS = [
@@ -43,6 +46,7 @@ export function markOnboarded() {
 }
 
 export default function WelcomePage() {
+  useSEO({ title: DEFAULT_TITLE, description: DEFAULT_DESC, path: '/' })
   const navigate = useNavigate()
   const [step, setStep] = useState<1 | 2>(1)
   const [selectedLevel, setSelectedLevel] = useState<number | null>(null)
@@ -278,6 +282,7 @@ function Landing({ onStart, onSkip, canInstall, onInstall }: {
           </button>
         </section>
       </main>
+      <LegalFooter />
     </div>
   )
 }

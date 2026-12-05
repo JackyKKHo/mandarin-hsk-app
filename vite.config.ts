@@ -41,6 +41,8 @@ export default defineConfig({
       injectManifest: {
         maximumFileSizeToCacheInBytes: 5 * 1024 * 1024,
         globPatterns: ['**/*.{js,css,html,ico,png,svg,woff2}'],
+        // Prerendered SEO pages (scripts/prerender.mjs) are for crawlers, not the offline cache
+        globIgnores: ['word/**', 'hsk/**', 'grammar/**'],
       },
     }),
   ],

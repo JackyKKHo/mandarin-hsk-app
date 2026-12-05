@@ -72,6 +72,16 @@
 - `api/teacher?action=pro-status` (`api/_pro.js`) — Pro check until billing exists: a signed-in user whose email is in the `PRO_EMAILS` env var (comma-separated). `usePro()` asks it; paid endpoints call `proUser(req)` themselves
 - `api/tts.js` — Google TTS endpoint (24h cache)
 
+### SEO
+- `npm run build` ends with `scripts/prerender.mjs`: it writes a real HTML page (own title, description, canonical, JSON-LD, readable content in `#root`) for every word, HSK level, grammar level, grammar point and guide page, makes `dist/index.html` the landing page, copies the bare app shell to `dist/app.html` (the Vercel fallback in `vercel.json`) and writes `dist/sitemap.xml`. React replaces the static content when the app starts.
+- Titles and descriptions for words, levels and grammar live in `src/lib/seoText.js`, shared by the prerender and `useSEO`, so crawlers and the app agree. Guide pages reuse the literal strings in each page's `useSEO({ title, description, path })` call.
+- `useSEO({ noindex: true })` for personal pages (today, stats, review, favourites).
+
+### Legal
+- `LICENSE` is proprietary (all rights reserved, code readable but not open source), with third party notices: HSK syllabus, CC-CEDICT glosses (CC BY-SA 4.0), Wikimedia photos. Keep the notices if new data sources are added.
+- `/terms` (`TermsPage`) and `/privacy` (`PrivacyPage`); `LegalFooter` links them from the landing page, guides and every prerendered page. Update the privacy policy when a feature sends data to a new service.
+- `public/robots.txt` allows search engines and blocks AI training crawlers.
+
 ### Auth
 - Supabase magic OTP (email → 8-digit code → instant sign-in)
 - Custom SMTP via Resend → sends from `noreply@mandarindaily.app`
@@ -120,6 +130,7 @@ Same as above — `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` must be set f
 | `node scripts/fill-tags.mjs --status` / `--apply` | Check the tagging batch / write results, then `check-vocab.mjs --changed --allow=tags` |
 | `node scripts/fill-images.mjs` | Find photos (Wikidata → Commons, PD/CC0/CC BY/CC BY-SA only) for nouns in picture topics; `--nouns`, `--level=N`, `--word=苹果`, `--limit=N`, `--redo`, `--review`. Writes `scripts/images-review.html` to eyeball results. Runs weekly on GitHub Actions (`.github/workflows/picture-quiz-photos.yml`), which opens a PR with new photos |
 | `node scripts/check-vocab.mjs [--changed]` | Validate vocab files; `--changed` compares with origin/main and allows only new, well-formed examples |
+| `node scripts/prerender.mjs` | Runs as part of `npm run build`: prerendered SEO pages + sitemap (see SEO above) |
 | `node scripts/build-tone-gym.mjs` | Rebuild `src/data/toneGym.json` (Tone Gym syllables + tone-pair words) from the HSK lists |
 
 ---

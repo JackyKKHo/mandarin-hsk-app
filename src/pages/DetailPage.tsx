@@ -13,17 +13,13 @@ import { useFavourites } from '../hooks/useFavourites'
 import { useVocab } from '../hooks/useVocab'
 import { levelFromId } from '../data/vocabLoader'
 import { useSEO } from '../hooks/useSEO'
+import { wordSEO } from '../lib/seoText'
 import { normalizePOS } from '../types'
 import { useMinedSentences } from '../hooks/useMinedSentences'
 import { levelLabel } from '../data/levels'
 
-function WordSEO({ word }: { word: { id: string; simplified: string; pinyin: string; english: string; hskLevel: number; partOfSpeech: string | string[] } }) {
-  const posStr = normalizePOS(word.partOfSpeech).join(', ')
-  useSEO({
-    title: `${word.simplified} (${word.pinyin}) — ${word.english}`,
-    description: `${word.simplified} — ${word.english}. ${posStr}, HSK Level ${word.hskLevel}. Learn pronunciation, stroke order, example sentences and more.`,
-    path: `/word/${word.id}`,
-  })
+function WordSEO({ word }: { word: { id: string; simplified: string; pinyin: string; english: string; hskLevel: number; partOfSpeech: string | string[]; examples?: { chinese: string; english: string }[] } }) {
+  useSEO(wordSEO(word, normalizePOS(word.partOfSpeech).join(', ')))
   return null
 }
 

@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import AppHeader from '../components/AppHeader'
 import { useSEO } from '../hooks/useSEO'
+import LegalFooter from '../components/LegalFooter'
 
 const GUIDES = [
   { to: '/pronunciation', emoji: '音', title: 'Pronunciation & Tones', desc: 'Tones, initials, finals, and the pinyin system explained.' },
@@ -99,6 +100,7 @@ export default function GuidesPage() {
           ))}
         </div>
       </section>
+      <LegalFooter />
     </div>
   )
 }

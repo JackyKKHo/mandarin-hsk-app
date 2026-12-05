@@ -48,7 +48,7 @@ function today() {
 }
 
 export default function StatsPage() {
-  useSEO({ title: 'My Progress', path: '/stats' })
+  useSEO({ title: 'My Progress', path: '/stats', noindex: true })
   const { learned } = useProgress()
   const { favourites } = useFavourites()
   const { streak, lastDate, freezes } = useStreak()

@@ -5,8 +5,10 @@ import { useVocab } from '../hooks/useVocab'
 import TonedPinyin from '../components/TonedPinyin'
 import AudioButton from '../components/AudioButton'
 import { useFavourites } from '../hooks/useFavourites'
+import { useSEO } from '../hooks/useSEO'
 
 export default function FavouritesPage() {
+  useSEO({ title: 'My Favourites', path: '/favourites', noindex: true })
   const { favourites, toggleFavourite } = useFavourites()
   const { words: allWords } = useVocab()
   const words = allWords.filter(w => favourites.has(w.id))

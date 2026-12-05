@@ -7080,3 +7080,19 @@ html.dark .lp-stack-back { background: #5a4a26; border-color: #6e5b2e; }
 }
 .dialogues-hero-icon.hanzi-tile { width: 3.5rem; height: 3.5rem; font-size: 2rem; }
 .lesson-hero-emoji.hanzi-tile, .dialogue-header-emoji.hanzi-tile { width: 3rem; height: 3rem; font-size: 1.6rem; }
+
+/* Prerendered page content (scripts/prerender.mjs): what crawlers read, and what a visitor sees
+   for a moment before the app starts and replaces it. */
+.seo-static { max-width: 720px; margin: 0 auto; padding: 24px 20px 48px; color: var(--text); line-height: 1.6; }
+.seo-static h1 { font-size: 2rem; margin: 12px 0 4px; }
+.seo-static h2 { font-size: 1.15rem; margin: 24px 0 8px; }
+.seo-static a { color: var(--accent); }
+.seo-crumbs { font-size: 0.85rem; color: var(--muted); }
+.seo-pinyin { color: var(--muted); }
+.seo-examples, .seo-wordlist { padding-left: 1.2em; }
+.seo-examples li { margin-bottom: 12px; }
+.seo-examples p { margin: 0; }
+.seo-pager { display: flex; justify-content: space-between; gap: 12px; margin-top: 32px; }
+
+.legal-footer { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem 1.25rem; padding: 2rem 1rem 2.5rem; font-size: 0.85rem; color: var(--muted); }
+.legal-footer a { color: inherit; }

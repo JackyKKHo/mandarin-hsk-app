@@ -7,6 +7,7 @@ import { useSRS } from '../hooks/useSRS'
 import { useStreak } from '../hooks/useStreak'
 import type { SRSQuality } from '../hooks/useSRS'
 import type { VocabItem } from '../types'
+import { useSEO } from '../hooks/useSEO'
 
 const NEW_CARD_LIMIT = 20
 const NEW_CARDS_KEY = 'hsk-review-new-today'
@@ -47,6 +48,7 @@ function scoreLabel(pct: number) {
 }
 
 export default function ReviewPage() {
+  useSEO({ title: 'Review', path: '/review', noindex: true })
   const { isDue, review, getCard } = useSRS()
   const { recordStudy } = useStreak()
   const { words: allWords } = useVocab()

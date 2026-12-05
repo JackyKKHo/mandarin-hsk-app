@@ -6,6 +6,8 @@ import TonedPinyin from '../components/TonedPinyin'
 import AudioButton from '../components/AudioButton'
 import GrammarDrill from '../components/GrammarDrill'
 import { buildDrill, type DrillItem } from '../lib/grammarDrill'
+import { useSEO } from '../hooks/useSEO'
+import { grammarPointSEO } from '../lib/seoText'
 
 const grammar = grammarData as GrammarPoint[]
 
@@ -163,6 +165,11 @@ function QuickDrill({ point }: { point: GrammarPoint }) {
   )
 }
 
+function GrammarSEO({ point }: { point: GrammarPoint }) {
+  useSEO(grammarPointSEO(point))
+  return null
+}
+
 export default function GrammarDetailPage() {
   const { id } = useParams<{ id: string }>()
   const point = grammar.find(g => g.id === id)
@@ -178,6 +185,7 @@ export default function GrammarDetailPage() {
 
   return (
     <div className="detail-page">
+      <GrammarSEO point={point} />
       <Link to={`/grammar/${point.hskLevel}`} className="back-link">
         ← HSK {point.hskLevel} Grammar
       </Link>

@@ -1,7 +1,8 @@
 import AppHeader from '../components/AppHeader'
 import { useSEO } from '../hooks/useSEO'
+import LegalFooter from '../components/LegalFooter'
 
-const UPDATED = '9 October 2026'
+const UPDATED = '5 December 2026'
 
 export default function PrivacyPage() {
   useSEO({ title: 'Privacy Policy', description: 'What Mandarin Daily stores, what it sends to other services, and how to delete your account.', path: '/privacy' })
@@ -41,7 +42,10 @@ export default function PrivacyPage() {
         </p>
 
         <h2>What we don't do</h2>
-        <p>No ads, no analytics or tracking SDKs, and we don't sell or share your data for marketing.</p>
+        <p>
+          No ads and no tracking cookies, and we don't sell or share your data for marketing. We use Vercel Web
+          Analytics to count page visits; it doesn't use cookies or identify you.
+        </p>
 
         <h2 id="delete">Deleting your account</h2>
         <p>
@@ -56,6 +60,7 @@ export default function PrivacyPage() {
         <h2>Changes</h2>
         <p>If this policy changes, the date at the top will change too.</p>
       </main>
+      <LegalFooter />
     </div>
   )
 }
